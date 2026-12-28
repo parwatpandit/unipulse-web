@@ -2,11 +2,29 @@ trigger:
 - main
 
 pool:
-  name: Default
+  vmImage: ubuntu-latest
 
 steps:
-- task: ArchiveFiles@2
+- task: NodeTool@0
+  displayName: Use Node 22
   inputs:
-    rootFolderOrFile: '$(build.sourcesDirectory)'
-    includeRootFolder: false
-- task: PublishBuildArtifacts@1
+    versionSpec: '22.x'
+
+- script: npm ci
+  displayName: Install packages
+
+- script: |
+    mkdir -p public
+    printf '%s' "$CONFIG_JS" > public/config.js
+  displayName: Create config.js from secret
+  env:
+    CONFIG_JS: $(CONFIG_JS)
+
+- script: npm run build
+  displayName: Build the website
+
+- script: |
+    az storage blob upload-batch --account-name unipulse2026pp --account-key "$STORAGE_KEY" --destination '$web' --source dist --overwrite
+  displayName: Deploy to Azure Storage $web
+  env:
+    STORAGE_KEY: $(STORAGE_KEY)
