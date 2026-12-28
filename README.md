@@ -172,7 +172,7 @@ A pipeline will build `config.js` from secret variables and copy `src/` to `$web
 - [x] Logic Apps REST API with full CRUD
 - [x] Register and login
 - [x] Static website hosting
-- [ ] CI/CD pipeline
+- [x] CI/CD pipeline
 - [x] Azure Function (advanced feature)
 - [x] Translator or Q&A (advanced feature)
 
